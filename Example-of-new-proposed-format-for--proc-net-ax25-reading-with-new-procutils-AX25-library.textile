@@ -1,0 +1,46 @@
+procutils-test#* ./procax25*
+Start of AX.25 connections sockets reading.
+=====================================================================================================================================================================
+Format /proc/net/ax25: NEW (with Header)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+MAGIC    DEV        SRC        DEST       DIGI1      ND  ST  VS  VR  VA   T1T  T1   T2T  T2    T3T   T3    IDLT  IDLE N2C   N2   RTT  WIN   PACL      SQ/RQ  INODE     
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+92df3ec2 ax0        F6BVP-0    F3KT-10    F6BVP-8    1   3   0   1   0    0    10   0    3    272   300   0     0     0    10   4      2    256   0    0    34966     
+=====================================================================================================================================================================
+
+
+root@ubuntu-f6bvp:/home/bernard/procutils-test#* cat /proc/net/ax25*
+magic             dev            src_addr     dest_addr    digi1        digi2        st vs vr va     t1     t2     t3     idle    n2  rtt win paclen Snd-Q Rcv-Q inode  
+0000000092df3ec2  ax0            F6BVP-0      F3KT-10      F6BVP-8      *             3  0  1  0    0/10    0/03  259/300  0/0   0/10   4   2    256     0     0 34966
+
+
+root@ubuntu-f6bvp:/home/bernard/procutils-test# netstatAX25
+Active AX.25 Sockets
+Destination  Source       Device  State        Digipeaters           Vs/Vr/Va      Send-Q  Recv-Q
+F3KT-10      F6BVP-0      ax0     ESTABLISHED  F6BVP-8       -       000/001/000        0       0
+
+
+root@ubuntu-f6bvp:/home/bernard/procutils-test# netstatAX25
+Active AX.25 Sockets
+Destination  Source       Device  State        Digipeaters           Vs/Vr/Va      Send-Q  Recv-Q
+F6BVP-8      F6BVP-0      ax0     ESTABLISHED  *                     000/002/000        0       0
+
+
+root@ubuntu-f6bvp:/home/bernard/procutils-test#* ./procax25*
+Start of AX.25 connections sockets reading.
+=====================================================================================================================================================================
+Format /proc/net/ax25: NEW (with Header)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+MAGIC    DEV        SRC        DEST       DIGI1      ND  ST  VS  VR  VA   T1T  T1   T2T  T2    T3T   T3    IDLT  IDLE N2C   N2   RTT  WIN   PACL      SQ/RQ  INODE     
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+d017da72 ax0        F6BVP-0    F6BVP-8    *          0   3   0   2   0    0    10   0    3    290   300   0     0     0    10   4      2    256   0    0    34476     
+=====================================================================================================================================================================
+
+
+root@ubuntu-f6bvp:/home/bernard/procutils-test#* cat /proc/net/ax25*
+magic             dev            src_addr     dest_addr    digi1        digi2        st vs vr va     t1     t2     t3     idle    n2  rtt win paclen Snd-Q Rcv-Q inode  
+00000000d017da72  ax0            F6BVP-0      F6BVP-8      *            *             3  0  2  0    0/10    0/03  287/300  0/0   0/10   4   2    256     0     0 34476
+root@ubuntu-f6bvp:/home/bernard/procutils-test# netstatAX25
+Active AX.25 Sockets
+Destination  Source       Device  State        Digipeaters           Vs/Vr/Va      Send-Q  Recv-Q
+F6BVP-8      F6BVP-0      ax0     ESTABLISHED  *                     000/002/000        0       0
